@@ -1,22 +1,35 @@
 {
   "name": "orange_test01",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.1.0",
+  "private": true,
+  "description": "BDD quality assurance portfolio for OrangeHRM Starter",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress run --browser chrome --posix-exit-codes",
+    "test:smoke": "npm test -- --env suite=smoke",
+    "test:sanity": "npm test -- --env suite=sanity",
+    "test:regression": "npm test -- --env suite=regression",
+    "test:e2e": "npm test -- --env suite=e2e",
+    "test:open": "cypress open",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "cypress": "^13.7.3",
-    "cypress-cucumber-preprocessor": "^4.3.1"
+    "@badeball/cypress-cucumber-preprocessor": "28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "2.2.8",
+    "@eslint/js": "10.0.1",
+    "cypress": "16.5.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-cypress": "7.2.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
   },
-  "cypress-cucumber-preprocessor": {
-    "nonGlobalStepDefinitions": false,
-    "stepDefinitions": "cypress/e2e/step-definitions/"
-  },
-  "dependencies": {
-    "cypress-commands": "^3.0.0"
+  "overrides": {
+    "glob": "14.0.8",
+    "minimatch": "11.0.10"
   }
 }

@@ -4,11 +4,11 @@ Date: 2026-12-07. Baseline: the pre-upgrade `main` branch.
 The four baseline commits remain in the rewritten history. The original source
 is retained in a private local backup.
 
-| Check | Observed result |
-| --- | --- |
-| `npm ci --no-audit --no-fund` | Exit 0, 599 packages installed. npm reported deprecated packages, including the old Cucumber and core-js libraries. |
-| `npm test` | Exit 1. The script prints `Error: no test specified` without starting Cypress. |
-| `npm audit --json` | Registry reported 32 findings in the baseline lockfile (2 low, 11 moderate, 11 high, 8 critical). |
+| Check                                                                    | Observed result                                                                                                                                                              |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci --no-audit --no-fund`                                            | Exit 0, 599 packages installed. npm reported deprecated packages, including the old Cucumber and core-js libraries.                                                          |
+| `npm test`                                                               | Exit 1. The script prints `Error: no test specified` without starting Cypress.                                                                                               |
+| `npm audit --json`                                                       | Registry reported 32 findings in the baseline lockfile (2 low, 11 moderate, 11 high, 8 critical).                                                                            |
 | `npx --no-install cypress run --spec cypress/e2e/features/login.feature` | Exit 0 on the shared demo, Cypress 13.7.3 / headless Electron 118. One scenario passed. The scenario stopped at the click and did not assert the protected URL or Dashboard. |
 
 ## Repository findings
