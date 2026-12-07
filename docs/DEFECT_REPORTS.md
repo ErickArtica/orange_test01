@@ -28,6 +28,18 @@
 | Actual              | npm prints `Error: no test specified` and exits 1 before discovering specs.                             |
 | Verification        | The upgraded `npm test` launches Chrome, generates Cucumber output, and propagates Cypress exit status. |
 
+## QA-STAB-001 · PIM-03 occasionally misses the empty list state in the shared demo
+
+**Status** Open. The failure is documented as a stability incident pending reproduction and root-cause confirmation.
+
+**Observed behavior.** On December 7, 2026, PIM-03 (Reset clears the employee ID filter) searched the shared demo with a synthetic employee ID. Cypress observed HTTP 200 for the matching request. The browser did not display `No Records Found` within the assertion timeout, so the scenario failed before it reached the Reset action. The demo workflow finished with 24 of 25 cases passed. The controlled lab passed all 36 cases on the same test commit, including PIM-03. [Shared demo run](https://github.com/ErickArtica/orange_test01/actions/runs/47862600496) · [Controlled lab run](https://github.com/ErickArtica/orange_test01/actions/runs/47862598009)
+
+**Follow-up evidence.** A separate read-only browser probe using another synthetic ID received HTTP 200 with zero records and displayed `No Records Found`. The failed run's Cucumber report, log, and screenshot were preserved. The original failure does not establish what the API response body contained. [Demo failure artifact](https://github.com/ErickArtica/orange_test01/actions/runs/47862600496/artifacts/16079396403)
+
+**Hypothesis.** The filtered response and the rendered list may have become out of sync. Changes in shared demo state or the order of concurrent list requests could also explain the observation. The HTTP status confirms that a response arrived. Its content and the order of updates during the failure remain unverified.
+
+**Confirmation criteria.** Reproduce the failure with a synthetic ID and record the response count, relevant list request order, and visible table state for the same attempt. Check whether the failure reproduces on the controlled instance. Coverage and assertions are unchanged.
+
 ## EXAMPLE-001 · Employee appears in the list after successful deletion
 
 **Status** Example only. This product defect was not observed in validation.
