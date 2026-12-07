@@ -39,4 +39,8 @@ export const loginPage = {
   validation(label) {
     return fieldGroup(label).find('.oxd-input-field-error-message');
   },
+
+  errorAlert() {
+    return cy.get('[role="alert"].oxd-alert--error');
+  },
 };

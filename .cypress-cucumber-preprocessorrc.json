@@ -1,6 +1,7 @@
 {
   "stepDefinitions": "cypress/e2e/step-definitions/**/*.js",
   "filterSpecs": true,
+  "omitFiltered": true,
   "html": { "enabled": true, "output": "reports/cucumber.html" },
   "messages": { "enabled": true, "output": "reports/cucumber.ndjson" }
 }

@@ -4,6 +4,8 @@ export const routes = {
   employees: '/pim/viewEmployeeList',
   addEmployee: '/pim/addEmployee',
   directory: '/directory/viewDirectory',
+  personalDetails: '/pim/viewPersonalDetails/empNumber/',
+  employeeApi: '/api/v2/pim/employees',
 };
 
 export const appUrl = (path) => `${Cypress.config('baseUrl')}${path}`;

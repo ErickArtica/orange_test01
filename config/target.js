@@ -8,6 +8,7 @@ const suites = {
   sanity: ' and @sanity',
   regression: ' and @regression',
   e2e: ' and @e2e',
+  api: ' and @api',
 };
 
 function configureTarget(config, environment = process.env) {
@@ -53,21 +54,28 @@ function configureTarget(config, environment = process.env) {
     }
   }
 
-  const suite = config.env.suite ?? 'all';
+  const suite = config.expose?.suite ?? 'all';
   if (!Object.hasOwn(suites, suite)) {
     throw new Error(
       `Unknown suite "${suite}". Use ${Object.keys(suites).join(', ')}.`,
     );
   }
 
+  if (suite === 'api' && target !== 'local') {
+    throw new Error('The API suite requires ORANGEHRM_TARGET=local.');
+  }
+
   const scope =
     target === 'demo' ? '@demo and not @local' : '(@demo or @local)';
-  config.env = {
-    ...config.env,
-    ...credentials,
+  if (target === 'demo') {
+    config.excludeSpecPattern = ['**/features/local/**/*.feature'];
+  }
+  config.env = { ...config.env, ...credentials };
+  config.expose = {
+    ...config.expose,
+    target,
     tags: `(${scope})${suites[suite]}`,
   };
-  config.expose = { ...config.expose, target };
   return config;
 }
 

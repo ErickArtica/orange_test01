@@ -1,0 +1,12 @@
+{
+  "invalidUsername": "qaSyntheticUnknown",
+  "invalidPassword": "QaSyntheticIncorrect!2026",
+  "unlistedModule": "qa-no-such-module",
+  "employee": {
+    "firstName": "Portfolio",
+    "lastName": "Synthetic",
+    "updatedOtherId": "QA-PROFILE-UPDATED",
+    "invalidEmail": "not-an-email",
+    "firstNameLimit": 30
+  }
+}
