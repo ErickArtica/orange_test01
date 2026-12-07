@@ -50,9 +50,9 @@ Cada _page object_ representa una pantalla o componente del producto. Por ejempl
 
 ## GitHub Actions y reportes
 
-[qa.yml](../.github/workflows/qa.yml) se activa con pull requests, pushes a las ramas configuradas y ejecución manual. Usa la versión indicada en `.node-version`, instala las dependencias con `npm ci` y corre ESLint y Prettier antes de ejecutar los escenarios de la demo en Chrome.
+[qa.yml](../.github/workflows/qa.yml) se activa con pull requests, pushes a las ramas configuradas y ejecución manual. Usa la versión indicada en `.node-version`, instala las dependencias con `npm ci` y corre ESLint y Prettier antes de preparar un laboratorio nuevo y ejecutar los 36 escenarios en Chrome.
 
-La opción POSIX de Cypress devuelve un código distinto de cero cuando fallan pruebas. Bash tiene `pipefail` para que ese estado se conserve al copiar la salida a un log con `tee`. El paso con `always()` intenta subir las evidencias aunque falle el paso de Cypress. Cucumber produce HTML y NDJSON, y Cypress captura los fallos de navegador. Los artefactos se descargan desde el run de Actions cuando el workflow está publicado. El perfil local no forma parte de ese workflow.
+La opción POSIX de Cypress devuelve un código distinto de cero cuando fallan pruebas. Bash tiene `pipefail` para que ese estado se conserve al copiar la salida a un log con `tee`. El paso con `always()` intenta subir las evidencias aunque falle el paso de Cypress. Cucumber produce HTML y NDJSON, y Cypress captura los fallos de navegador. Los artefactos se descargan desde el run de Actions cuando el workflow está publicado. La demo compartida tiene su propio workflow manual y publica resultados independientes.
 
 ## Problemas originales y decisiones de migración
 

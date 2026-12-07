@@ -1,4 +1,4 @@
-name: OrangeHRM QA
+name: OrangeHRM Lab Regression
 
 on:
   pull_request:
@@ -10,12 +10,10 @@ permissions:
   contents: read
 
 jobs:
-  demo:
-    name: Chrome · shared demo
+  lab:
+    name: Chrome · controlled lab
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    env:
-      ORANGEHRM_TARGET: demo
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,11 +34,17 @@ jobs:
           npm run lint
           npm run format:check
 
-      - name: Run the demo suite
+      - name: Provision the lab and run all 36 scenarios
         shell: bash
         run: |
           set -o pipefail
           mkdir -p reports
+          export ORANGEHRM_TARGET=local
+          export ORANGEHRM_USERNAME=QaCiAdmin
+          export ORANGEHRM_PASSWORD="Qa!7$(openssl rand -hex 16)"
+          export ORANGEHRM_DB_PASSWORD="$(openssl rand -hex 16)"
+          printf '::add-mask::%s\n' "$ORANGEHRM_PASSWORD" "$ORANGEHRM_DB_PASSWORD"
+          bash scripts/install-ci-lab.sh 2>&1 | tee reports/lab-setup.log
           npm test 2>&1 | tee reports/cypress.log
           test -s reports/cucumber.html
           test -s reports/cucumber.ndjson
@@ -49,7 +53,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: orangehrm-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          name: orangehrm-lab-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/
           if-no-files-found: warn
           retention-days: 14

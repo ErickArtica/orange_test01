@@ -24,7 +24,7 @@ Verify that an administrator can authenticate, reach protected screens, navigate
 | E2E        |   25 |    33 | Browser flows with real application responses                         |
 | API        |    — |     3 | Session enforcement, exact employee search, personal-details response |
 
-Suite memberships overlap intentionally. The public demo and local lab share the safe scenarios. The eleven local-only cases require the isolated instance. Test targets are set before discovery and cross-checked by local hooks. CI runs the complete demo set.
+Suite memberships overlap intentionally. The public demo and local lab share the safe scenarios. The eleven local-only cases require the isolated instance. Test targets are set before discovery and cross-checked by local hooks. CI runs the complete 36-case regression in a fresh lab. A separate, manually triggered workflow runs the 25-case shared demo suite.
 
 ## Data and oracle
 
