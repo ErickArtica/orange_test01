@@ -73,7 +73,7 @@ Features describe behavior in English. Steps translate each business action into
 
 ## Reports
 
-Headless runs write the latest Cucumber report to `reports/cucumber.html` and event data to `reports/cucumber.ndjson`. Cypress records failure screenshots in `reports/screenshots/`. Copy reports to a separate directory if you want to retain multiple runs.
+Completed headless runs write Cucumber results to `reports/cucumber.html` and `reports/cucumber.ndjson`. Cypress records failure screenshots in `reports/screenshots/`. Archive the reports before running another suite if you need to retain each run. After a runner crash, check the terminal output and the report timestamp before using the HTML.
 
 The [GitHub Actions workflow](.github/workflows/qa.yml) runs the demo suite on pull requests, pushes to `main` or `feature/**`, and manual dispatch. Open the completed run and download its `orangehrm-qa-*` artifact to view the HTML, NDJSON, console log, and available screenshots. A failed Cypress command marks the job failed, including when its output is piped through `tee`. The badges reflect GitHub's run status once the workflow reaches the corresponding branch.
 
