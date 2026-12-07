@@ -43,7 +43,8 @@ jobs:
           export ORANGEHRM_USERNAME=QaCiAdmin
           export ORANGEHRM_PASSWORD="Qa!7$(openssl rand -hex 16)"
           export ORANGEHRM_DB_PASSWORD="$(openssl rand -hex 16)"
-          printf '::add-mask::%s\n' "$ORANGEHRM_PASSWORD" "$ORANGEHRM_DB_PASSWORD"
+          export ORANGEHRM_APP_DB_PASSWORD="$(openssl rand -hex 16)"
+          printf '::add-mask::%s\n' "$ORANGEHRM_PASSWORD" "$ORANGEHRM_DB_PASSWORD" "$ORANGEHRM_APP_DB_PASSWORD"
           bash scripts/install-ci-lab.sh 2>&1 | tee reports/lab-setup.log
           npm test 2>&1 | tee reports/cypress.log
           test -s reports/cucumber.html
