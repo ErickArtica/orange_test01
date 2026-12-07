@@ -1,5 +1,7 @@
 # OrangeHRM QA Automation Portfolio
 
+Main [![Main workflow status](https://github.com/ErickArtica/orange_test01/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/ErickArtica/orange_test01/actions/workflows/qa.yml?query=branch%3Amain) · Upgrade [![Upgrade workflow status](https://github.com/ErickArtica/orange_test01/actions/workflows/qa.yml/badge.svg?branch=feature%2Fqa-portfolio-upgrade)](https://github.com/ErickArtica/orange_test01/actions/workflows/qa.yml?query=branch%3Afeature%2Fqa-portfolio-upgrade)
+
 A practical QA automation project for OrangeHRM Starter. It exercises authentication, navigation, employee profiles, and PIM through the browser, with focused REST API checks and synthetic employee workflows on an isolated instance.
 
 ## Stack
@@ -72,6 +74,8 @@ Features describe behavior in English. Steps translate each business action into
 ## Reports
 
 Headless runs write the latest Cucumber report to `reports/cucumber.html` and event data to `reports/cucumber.ndjson`. Cypress records failure screenshots in `reports/screenshots/`. Copy reports to a separate directory if you want to retain multiple runs.
+
+The [GitHub Actions workflow](.github/workflows/qa.yml) runs the demo suite on pull requests, pushes to `main` or `feature/**`, and manual dispatch. Open the completed run and download its `orangehrm-qa-*` artifact to view the HTML, NDJSON, console log, and available screenshots. A failed Cypress command marks the job failed, including when its output is piped through `tee`. The badges reflect GitHub's run status once the workflow reaches the corresponding branch.
 
 ## QA documentation
 
